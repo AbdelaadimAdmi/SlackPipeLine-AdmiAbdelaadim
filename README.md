@@ -32,6 +32,18 @@ Install the **SonarQube Scanner** Jenkins plugin. In **Manage Jenkins → System
 
 Create or update a Pipeline job using **Pipeline script from SCM**, Git URL `https://github.com/AbdelaadimAdmi/SlackPipeLine-AdmiAbdelaadim.git`, branch `*/SonarQubePipeLine-AdmiAbdelaadim`, and script path `Jenkinsfile`. Jenkins must run on the same computer as the Docker-published SonarQube port, or use a reachable SonarQube server URL instead of `localhost`.
 
+## Run the test
+
+1. Start Docker Desktop and wait until its engine is ready.
+2. In the project folder, run `docker compose up -d sonarqube`; confirm the container is running with `docker compose ps`.
+3. Open `http://localhost:9000`, finish the first-login password setup, and create a SonarQube user token.
+4. In Jenkins, add the SonarQube server and scanner configurations described above. Save the token as a Jenkins Secret text credential; do not put it in the Jenkinsfile.
+5. In the Jenkins job, select **Configure → Pipeline script from SCM** and set the branch to `*/SonarQubePipeLine-AdmiAbdelaadim`. Save, then click **Build Now**.
+6. Open the build’s **Console Output**. Confirm the **Compile**, **Unit checks**, and **SonarQube SAST** stages finish. Open `http://localhost:9000/projects` and select `sonarqube-pipeline-admiabdelaadim` to review findings.
+7. Capture the Jenkins build stages and SonarQube project overview, save them as `docs/images/sonarqube-pipeline.png` and `docs/images/sonarqube-dashboard.png`, then add and push the screenshots.
+
+If `docker compose up` reports that it cannot connect to the Docker API, Docker Desktop’s engine is not ready. Start Docker Desktop and retry the command.
+
 ## Build locally
 
 With JDK 17 or later installed:
