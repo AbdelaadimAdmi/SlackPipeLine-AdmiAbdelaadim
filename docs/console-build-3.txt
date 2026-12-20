@@ -1,0 +1,69 @@
+Started by user salah
+Obtained Jenkinsfile from git https://github.com/salahmanaa/-SlackPipeLine-salaheddine-manaa.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/TP-Slack-Salaheddine
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/TP-Slack-Salaheddine/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/salahmanaa/-SlackPipeLine-salaheddine-manaa.git # timeout=10
+Fetching upstream changes from https://github.com/salahmanaa/-SlackPipeLine-salaheddine-manaa.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/salahmanaa/-SlackPipeLine-salaheddine-manaa.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/SlackPipeLine-SalaheddineManaa^{commit} # timeout=10
+Checking out Revision 0672a737d4327a09f3dca60655acf6376cb7198c (refs/remotes/origin/SlackPipeLine-SalaheddineManaa)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 0672a737d4327a09f3dca60655acf6376cb7198c # timeout=10
+Commit message: "Slack: bot token explicite (slack-bot-token, botUser)"
+ > git rev-list --no-walk 6250a792ab826682f319dd1cb2692e565de7b0ce # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Compilation)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] isUnix
+[Pipeline] sh
++ mkdir -p build/classes
++ javac -encoding UTF-8 -d build/classes src/main/java/Greeting.java src/test/java/GreetingTest.java
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Tests)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] isUnix
+[Pipeline] sh
++ java -cp build/classes GreetingTest
+3 tests réussis.
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] slackSend
+Slack Send Pipeline step running, values are - baseUrl: <empty>, teamDomain: salah, channel: #jenkins-test, color: good, botUser: true, tokenCredentialId: slack-bot-token, notifyCommitters: false, iconEmoji: <empty>, username: <empty>, timestamp: <empty>
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
