@@ -1,5 +1,5 @@
 #!/bin/sh
 set -eu
 mkdir -p build/classes
-javac -encoding UTF-8 -d build/classes src/main/java/Greeting.java src/test/java/GreetingTest.java
-java -cp build/classes GreetingTest
+find src/main/java src/test/java -name '*.java' -print0 | xargs -0 javac -encoding UTF-8 -d build/classes
+java -cp build/classes app.GreetingServiceTest

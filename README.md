@@ -1,67 +1,44 @@
 # TP DevOps — Intégration Slack
 
-**Étudiant :** Salaheddine Manaa — **Branche :** `SlackPipeLine-SalaheddineManaa`
+**Étudiant :** Salaheddine Manaa  
+**Branche :** `SlackPipeLine-SalaheddineManaa`
 
-Ce projet Java compile une petite application de salutation et exécute ses tests avec Jenkins. Le pipeline publie ensuite le résultat dans Slack.
+## Projet
 
-## Prérequis
+Application Java en ligne de commande qui salue un prénom. Le code sépare le formatage (`GreetingService`) du point d’entrée (`GreetingApp`) et les vérifications automatisées (`GreetingServiceTest`). Le projet n’a pas de dépendance externe.
 
-- JDK 17
-- Jenkins (2.580.3, Docker) avec les plugins Pipeline, Git et Slack Notification
-- Une app Slack (bot `jenkins`, scope `chat:write`) invitée dans le canal `#jenkins-test`
-- Un identifiant Jenkins de type *Secret text* `slack-bot-token` contenant le Bot User OAuth Token (`xoxb-…`)
+## Prérequis et lancement local
 
-## Exécution locale
-
-Sous Windows :
+JDK 17 ou supérieur, avec `java` et `javac` disponibles dans le PATH.
 
 ```powershell
 ./scripts/build.ps1
+java -cp build/classes app.GreetingApp Salaheddine
 ```
 
-Sous Linux ou macOS :
+Sous Linux/macOS : `sh scripts/build.sh`, puis `java -cp build/classes app.GreetingApp Salaheddine`.
 
-```sh
-sh scripts/build.sh
-```
+## Pipeline Jenkins
 
-Lancer l’application après compilation :
+Le `Jenkinsfile` compile toutes les sources, lance les vérifications, exécute une démonstration, puis publie le résultat dans Slack, même si une étape échoue. Pour la notification, installer le plugin Slack Notification et configurer dans Jenkins l’identifiant *Secret text* `slack-bot-tp` avec le jeton du bot; le bot doit pouvoir publier dans `#jenkins-test` du workspace `salah`.
 
-```sh
-java -cp build/classes Greeting Salah
-```
+Configurer un job Pipeline depuis SCM sur la branche `SlackPipeLine-SalaheddineManaa`, avec `Jenkinsfile` comme script. Ne pas placer le jeton Slack dans le dépôt.
 
-## Exécution Jenkins
+## Rapport et preuves
 
-Job Pipeline `TP-Slack-Salaheddine` : *Pipeline script from SCM*, dépôt Git, branche `SlackPipeLine-SalaheddineManaa`, script `Jenkinsfile`.
-Le pipeline exécute les étapes **Compilation** et **Tests**, puis envoie le résultat dans `#jenkins-test` (bloc `post`, `slackSend` avec `botUser: true` et `tokenCredentialId: 'slack-bot-token'`).
+Le [rapport](rapport.md) décrit la configuration et le résultat. Les images ci-dessous proviennent des captures déjà présentes dans le dépôt et illustrent le test de connexion et un build Jenkins/Slack antérieur. Elles ne documentent pas l’exécution de cette version restructurée; relancer Jenkins pour produire des captures correspondant au nouveau build.
 
-## Captures d’exécution
+### Connexion Jenkins à Slack
 
-### Test de connexion Jenkins → Slack (message de test reçu)
 ![Test de connexion Slack](docs/images/01-test-connexion.png)
 
-### Console du pipeline Jenkins (build #3)
-Log complet : [docs/console-build-3.txt](docs/console-build-3.txt). Extrait :
+### Vue du pipeline Jenkins
 
-```text
-Checking out Revision 0672a737d4327a09f3dca60655acf6376cb7198c (refs/remotes/origin/SlackPipeLine-SalaheddineManaa)
-[Pipeline] { (Compilation)
-+ javac -encoding UTF-8 -d build/classes src/main/java/Greeting.java src/test/java/GreetingTest.java
-[Pipeline] { (Tests)
-+ java -cp build/classes GreetingTest
-3 tests réussis.
-[Pipeline] slackSend
-Slack Send Pipeline step running, values are - baseUrl: <empty>, teamDomain: salah, channel: #jenkins-test, color: good, botUser: true, tokenCredentialId: slack-bot-token, notifyCommitters: false, iconEmoji: <empty>, username: <empty>, timestamp: <empty>
-Finished: SUCCESS
-```
+![Pipeline Jenkins, capture antérieure](docs/images/03-pipeline.png)
 
-### Build #3 réussi dans Jenkins
-![Stage View Jenkins](docs/images/03-pipeline.png)
+### Notification Slack
 
-### Notification du build #3 reçue dans Slack
-![Notification Slack](docs/images/04-slack.png)
+![Notification Slack, capture antérieure](docs/images/04-slack.png)
 
-## Rapport
+[Log antérieur du build #3](docs/console-build-3.txt).
 
-Voir [rapport.md](rapport.md).
