@@ -18,7 +18,7 @@ SonarQube is started with `docker compose up -d sonarqube` and served on port 90
 
 ## Verification status
 
-The Jenkinsfile and project configuration have been prepared. A SonarQube scan and pipeline screenshot have not yet been produced, so no analysis findings or successful CI result are claimed. The requested branch creation also needs to be retried: Git denied creation of the local branch reference with a permission error. After the Git lock/permission issue is cleared, create `SonarQubePipeLine-AdmiAbdelaadim`, commit and push these files, configure Jenkins as above, then run the job and capture its pipeline and SonarQube results in `docs/images/`.
+All Java sources, including the intentional examples and existing checks, compiled successfully with `javac` into a fresh temporary output directory. The requested branch `SonarQubePipeLine-AdmiAbdelaadim` was created, committed, and pushed to GitHub. A SonarQube scan and pipeline screenshots have not yet been produced. Docker CLI and Compose are installed, but the Docker Engine named pipe was unavailable, so the SonarQube container could not start. After starting Docker Desktop, configure the Jenkins SonarQube server and scanner as described in the README, run the job, then capture its pipeline and SonarQube results in `docs/images/`.
 
 ## Security note
 
