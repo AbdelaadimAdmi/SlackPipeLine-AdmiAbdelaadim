@@ -1,31 +1,37 @@
-# Rapport — Intégration Slack
+# Rapport — TP Intégration Slack
 
-**Étudiant :** Salaheddine Manaa  
-**Branche :** `SlackPipeLine-SalaheddineManaa`
+**Étudiant :** Admi Abdelaadim  
+**Dépôt :** `AbdelaadimAdmi/SlackPipeLine-AdmiAbdelaadim`  
+**Branche Jenkins :** `main`
 
 ## Objectif
 
-Automatiser la compilation et les vérifications d’une application Java avec Jenkins, puis transmettre le résultat du pipeline à un canal Slack.
+Mettre en place un pipeline Jenkins qui compile et vérifie une application Java, exécute une démonstration, puis envoie le résultat du build dans Slack.
 
-## Application et pipeline
+## Application
 
-L’application a été réorganisée en trois classes sous `app` : `GreetingService` contient la logique de salutation, `GreetingApp` fournit une interface en ligne de commande, et `GreetingServiceTest` vérifie les cas limites sans bibliothèque externe. Le pipeline comporte trois étapes : compilation de toutes les sources, exécution de quatre vérifications et démonstration avec le nom `Jenkins`. Le bloc `post { always { ... } }` envoie le statut et l’URL du build à Slack.
+L’application Java est organisée dans le package `app`. `GreetingService` prépare le message, `GreetingApp` fournit le point d’entrée en ligne de commande et `GreetingServiceTest` vérifie le comportement attendu. Le projet n’utilise pas de dépendances externes.
 
-## Configuration nécessaire
+La compilation locale a précédemment réussi avec `scripts/build.ps1`; quatre vérifications avaient réussi et l’application affichait `Bonjour Jenkins !`. Ce résultat concerne la vérification locale rapportée précédemment.
 
-Jenkins doit disposer des plugins Pipeline, Git et Slack Notification ainsi que d’un JDK. Créer une app Slack autorisée à publier dans le canal `#jenkins-test`, inviter le bot dans ce canal, puis enregistrer son Bot User OAuth Token dans Jenkins sous l’identifiant Secret text `slack-bot-tp`. Le workspace est configuré sous le domaine `salah`. Le secret n’est pas stocké dans le dépôt.
+## Configuration Jenkins et Slack
 
-Créer un job Pipeline depuis SCM pointant vers la branche `SlackPipeLine-SalaheddineManaa` et le fichier `Jenkinsfile`.
+Le job Jenkins `tp-slack` récupère son `Jenkinsfile` depuis le dépôt GitHub sur la branche `main`. La connexion Slack de Jenkins a été validée avec le bouton **Test Connection**. Le jeton du bot est stocké dans un identifiant de credential Jenkins `slack-bot-tp` et n’est pas inclus dans le dépôt.
 
-## Vérification locale
+Le bot a été invité dans le canal Slack. Un ancien réglage du pipeline pointait toutefois vers `#jenkins-test` et un domaine d’espace de travail obsolète, ce qui a provoqué `channel_not_found`.
 
-Commande exécutée : `./scripts/build.ps1` avec Temurin JDK 25. Résultat : compilation réussie et **4 vérifications réussies**. La commande `java -cp build/classes app.GreetingApp Jenkins` affiche `Bonjour Jenkins !`.
+## Résultats des builds Jenkins
 
-## Captures et limites
+Le premier lancement a échoué car le job cherchait une branche `master` inexistante. Le job a ensuite été configuré sur `main` et a chargé le Jenkinsfile depuis GitHub.
 
-Les captures référencées dans le README et le journal `docs/console-build-3.txt` existaient dans le dépôt avant cette restructuration et concernent un build antérieur. Jenkins et Slack n’ont pas été exécutés depuis cette session; les preuves d’un nouveau build devront être capturées après exécution du pipeline mis à jour.
+Le build suivant a échoué à l’étape de compilation : Jenkins ne trouvait pas l’exécutable `powershell` (`CreateProcess error=2`). Les étapes de tests et de démonstration ont donc été ignorées. La notification Slack a également échoué avec `channel_not_found`.
+
+Pour corriger ces problèmes, le Jenkinsfile local a été modifié afin d’utiliser des étapes Windows `bat` pour compiler, tester et lancer la démonstration. Le canal Slack y a été remplacé par `#new-channel`, en laissant le domaine de l’espace de travail provenir de la configuration globale Jenkins.
+
+## État et suite
+
+Les corrections du Jenkinsfile et les changements du README sont présents dans le dossier de travail, mais leur commit et leur push n’ont pas abouti : Windows a refusé la création de `.git/index.lock`. Le dernier build observé a donc encore utilisé l’ancien Jenkinsfile. Il faut libérer le verrou Git, pousser les corrections sur `main`, relancer `tp-slack`, puis vérifier que compilation, tests, démonstration et notification Slack réussissent. Les captures du build final doivent être prises après cette relance.
 
 ## Conclusion
 
-Le projet restructuré compile localement et ses vérifications réussissent. Jenkins peut compiler et tester les mêmes sources, puis signaler son statut à Slack à condition que le plugin, le canal et l’identifiant de jeton soient configurés sur l’instance.
-
+La connexion entre Jenkins et Slack a été établie, et le pipeline récupère le dépôt sur `main`. Le build complet avec le Jenkinsfile corrigé reste à confirmer après le commit, le push et une nouvelle exécution Jenkins.

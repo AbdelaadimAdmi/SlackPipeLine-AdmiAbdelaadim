@@ -1,8 +1,10 @@
-Started by user salah
-Obtained Jenkinsfile from git https://github.com/salahmanaa/-SlackPipeLine-salaheddine-manaa.git
+Démarré par l'utilisateur Admi
+
+Obtained Jenkinsfile from git https://github.com/AbdelaadimAdmi/SlackPipeLine-AdmiAbdelaadim.git
 [Pipeline] Start of Pipeline
 [Pipeline] node
-Running on Jenkins in /var/jenkins_home/workspace/TP-Slack-Salaheddine
+Running on Jenkins
+ in C:\ProgramData\Jenkins\.jenkins\workspace\tp-slack
 [Pipeline] {
 [Pipeline] stage
 [Pipeline] { (Declarative: Checkout SCM)
@@ -10,31 +12,33 @@ Running on Jenkins in /var/jenkins_home/workspace/TP-Slack-Salaheddine
 Selected Git installation does not exist. Using Default
 The recommended git tool is: NONE
 No credentials specified
- > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/TP-Slack-Salaheddine/.git # timeout=10
+ > git.exe rev-parse --resolve-git-dir C:\ProgramData\Jenkins\.jenkins\workspace\tp-slack\.git # timeout=10
 Fetching changes from the remote Git repository
- > git config remote.origin.url https://github.com/salahmanaa/-SlackPipeLine-salaheddine-manaa.git # timeout=10
-Fetching upstream changes from https://github.com/salahmanaa/-SlackPipeLine-salaheddine-manaa.git
- > git --version # timeout=10
- > git --version # 'git version 2.47.3'
- > git fetch --tags --force --progress -- https://github.com/salahmanaa/-SlackPipeLine-salaheddine-manaa.git +refs/heads/*:refs/remotes/origin/* # timeout=10
- > git rev-parse refs/remotes/origin/SlackPipeLine-SalaheddineManaa^{commit} # timeout=10
-Checking out Revision 0672a737d4327a09f3dca60655acf6376cb7198c (refs/remotes/origin/SlackPipeLine-SalaheddineManaa)
- > git config core.sparsecheckout # timeout=10
- > git checkout -f 0672a737d4327a09f3dca60655acf6376cb7198c # timeout=10
-Commit message: "Slack: bot token explicite (slack-bot-token, botUser)"
- > git rev-list --no-walk 6250a792ab826682f319dd1cb2692e565de7b0ce # timeout=10
+ > git.exe config remote.origin.url https://github.com/AbdelaadimAdmi/SlackPipeLine-AdmiAbdelaadim.git # timeout=10
+Fetching upstream changes from https://github.com/AbdelaadimAdmi/SlackPipeLine-AdmiAbdelaadim.git
+ > git.exe --version # timeout=10
+ > git --version # 'git version 2.54.0.windows.1'
+ > git.exe fetch --tags --force --progress -- https://github.com/AbdelaadimAdmi/SlackPipeLine-AdmiAbdelaadim.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+Checking out Revision bba968beda1d81555b8084140b2686f24d209fcf (refs/remotes/origin/main)
+ > git.exe config core.sparsecheckout # timeout=10
+ > git.exe checkout -f bba968beda1d81555b8084140b2686f24d209fcf # timeout=10
+Commit message: "fix"
+ > git.exe rev-list --no-walk fcae6a01fbcc8d4af19ded85804ef4ae8299ac83 # timeout=10
 [Pipeline] }
 [Pipeline] // stage
 [Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
 [Pipeline] {
 [Pipeline] stage
 [Pipeline] { (Compilation)
 [Pipeline] script
 [Pipeline] {
 [Pipeline] isUnix
-[Pipeline] sh
-+ mkdir -p build/classes
-+ javac -encoding UTF-8 -d build/classes src/main/java/Greeting.java src/test/java/GreetingTest.java
+[Pipeline] bat
+19:13:13  
+19:13:13  C:\ProgramData\Jenkins\.jenkins\workspace\tp-slack>if not exist build\classes mkdir build\classes   && javac -encoding UTF-8 -d build/classes src\main\java\app\GreetingService.java src\main\java\app\GreetingApp.java src\test\java\app\GreetingServiceTest.java 
 [Pipeline] }
 [Pipeline] // script
 [Pipeline] }
@@ -44,9 +48,23 @@ Commit message: "Slack: bot token explicite (slack-bot-token, botUser)"
 [Pipeline] script
 [Pipeline] {
 [Pipeline] isUnix
-[Pipeline] sh
-+ java -cp build/classes GreetingTest
-3 tests réussis.
+[Pipeline] bat
+19:13:14  
+19:13:14  C:\ProgramData\Jenkins\.jenkins\workspace\tp-slack>java -cp build/classes app.GreetingServiceTest 
+19:13:14  4 v�rifications r�ussies.
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Demo)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] isUnix
+[Pipeline] bat
+19:13:14  
+19:13:14  C:\ProgramData\Jenkins\.jenkins\workspace\tp-slack>java -cp build/classes app.GreetingApp Jenkins 
+19:13:15  Bonjour Jenkins !
 [Pipeline] }
 [Pipeline] // script
 [Pipeline] }
@@ -56,11 +74,13 @@ Commit message: "Slack: bot token explicite (slack-bot-token, botUser)"
 [Pipeline] script
 [Pipeline] {
 [Pipeline] slackSend
-Slack Send Pipeline step running, values are - baseUrl: <empty>, teamDomain: salah, channel: #jenkins-test, color: good, botUser: true, tokenCredentialId: slack-bot-token, notifyCommitters: false, iconEmoji: <empty>, username: <empty>, timestamp: <empty>
+19:13:15  Slack Send Pipeline step running, values are - baseUrl: <empty>, teamDomain: Tp, channel: #new-channel, color: good, botUser: true, tokenCredentialId: slack-bot-tp, notifyCommitters: false, iconEmoji: <empty>, username: <empty>, timestamp: <empty>
 [Pipeline] }
 [Pipeline] // script
 [Pipeline] }
 [Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
 [Pipeline] }
 [Pipeline] // withEnv
 [Pipeline] }
