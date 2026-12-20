@@ -1,7 +1,7 @@
 # TP DevOps — Intégration Slack
 
-**Étudiant :** Salaheddine Manaa  
-**Branche :** `SlackPipeLine-SalaheddineManaa`
+**Étudiant :** Admi Abdelaadim  
+**Branche :** `main`
 
 ## Projet
 
@@ -13,16 +13,16 @@ JDK 17 ou supérieur, avec `java` et `javac` disponibles dans le PATH.
 
 ```powershell
 ./scripts/build.ps1
-java -cp build/classes app.GreetingApp Salaheddine
+java -cp build/classes app.GreetingApp Admi
 ```
 
-Sous Linux/macOS : `sh scripts/build.sh`, puis `java -cp build/classes app.GreetingApp Salaheddine`.
+Sous Linux/macOS : `sh scripts/build.sh`, puis `java -cp build/classes app.GreetingApp Admi`.
 
 ## Pipeline Jenkins
 
 Le `Jenkinsfile` compile toutes les sources, lance les vérifications, exécute une démonstration, puis publie le résultat dans Slack, même si une étape échoue. Pour la notification, installer le plugin Slack Notification et configurer dans Jenkins l’identifiant *Secret text* `slack-bot-tp` avec le jeton du bot; le bot doit pouvoir publier dans `#jenkins-test` du workspace `salah`.
 
-Configurer un job Pipeline depuis SCM sur la branche `SlackPipeLine-SalaheddineManaa`, avec `Jenkinsfile` comme script. Ne pas placer le jeton Slack dans le dépôt.
+Configurer un job Pipeline depuis SCM sur la branche `main`, avec `Jenkinsfile` comme script. Ne pas placer le jeton Slack dans le dépôt.
 
 ## Rapport et preuves
 

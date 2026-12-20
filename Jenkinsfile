@@ -9,13 +9,7 @@ pipeline {
                     if (isUnix()) {
                         sh 'mkdir -p build/classes && find src/main/java src/test/java -name "*.java" -print0 | xargs -0 javac -encoding UTF-8 -d build/classes'
                     } else {
-                        powershell '''
-                            $ErrorActionPreference = 'Stop'
-                            New-Item -ItemType Directory -Force build/classes | Out-Null
-                            $sources = @(Get-ChildItem src/main/java,src/test/java -Filter '*.java' -Recurse | ForEach-Object { $_.FullName })
-                            & javac -encoding UTF-8 -d build/classes $sources
-                            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-                        '''
+                        bat 'if not exist build\\classes mkdir build\\classes && javac -encoding UTF-8 -d build/classes src\\main\\java\\app\\GreetingService.java src\\main\\java\\app\\GreetingApp.java src\\test\\java\\app\\GreetingServiceTest.java'
                     }
                 }
             }
@@ -26,7 +20,7 @@ pipeline {
                     if (isUnix()) {
                         sh 'java -cp build/classes app.GreetingServiceTest'
                     } else {
-                        powershell 'java -cp build/classes app.GreetingServiceTest; exit $LASTEXITCODE'
+                        bat 'java -cp build/classes app.GreetingServiceTest'
                     }
                 }
             }
@@ -37,7 +31,7 @@ pipeline {
                     if (isUnix()) {
                         sh 'java -cp build/classes app.GreetingApp Jenkins'
                     } else {
-                        powershell 'java -cp build/classes app.GreetingApp Jenkins'
+                        bat 'java -cp build/classes app.GreetingApp Jenkins'
                     }
                 }
             }
@@ -47,8 +41,7 @@ pipeline {
         always {
             script {
                 slackSend(
-                    channel: '#jenkins-test',
-                    teamDomain: 'salah',
+                    channel: '#new-channel',
                     tokenCredentialId: 'slack-bot-tp',
                     botUser: true,
                     color: currentBuild.currentResult == 'SUCCESS' ? 'good' : 'danger',
