@@ -20,25 +20,12 @@ Sous Linux/macOS : `sh scripts/build.sh`, puis `java -cp build/classes app.Greet
 
 ## Pipeline Jenkins
 
-Le `Jenkinsfile` compile toutes les sources, lance les vérifications, exécute une démonstration, puis publie le résultat dans Slack, même si une étape échoue. Pour la notification, installer le plugin Slack Notification et configurer dans Jenkins l’identifiant *Secret text* `slack-bot-tp` avec le jeton du bot; le bot doit pouvoir publier dans `#jenkins-test` du workspace `salah`.
+Le `Jenkinsfile` compile toutes les sources, lance les vérifications, exécute une démonstration, puis publie le résultat dans Slack, même si une étape échoue. Pour la notification, installer le plugin Slack Notification et configurer dans Jenkins l’identifiant *Secret text* `slack-bot-tp` avec le jeton du bot; le bot doit pouvoir publier dans `#jenkins-test` du workspace `tp`.
 
 Configurer un job Pipeline depuis SCM sur la branche `main`, avec `Jenkinsfile` comme script. Ne pas placer le jeton Slack dans le dépôt.
 
 ## Rapport et preuves
 
-Le [rapport](rapport.md) décrit la configuration et le résultat. Les images ci-dessous proviennent des captures déjà présentes dans le dépôt et illustrent le test de connexion et un build Jenkins/Slack antérieur. Elles ne documentent pas l’exécution de cette version restructurée; relancer Jenkins pour produire des captures correspondant au nouveau build.
+Le rapport décrit la configuration et le résultat. Les images illustrent le test de connexion et un build Jenkins/Slack antérieur.
 
-### Connexion Jenkins à Slack
-
-![Test de connexion Slack](docs/images/01-test-connexion.png)
-
-### Vue du pipeline Jenkins
-
-![Pipeline Jenkins, capture antérieure](docs/images/03-pipeline.png)
-
-### Notification Slack
-
-![Notification Slack, capture antérieure](docs/images/04-slack.png)
-
-[Log antérieur du build #3](docs/console-build-3.txt).
 
