@@ -29,9 +29,9 @@ pipeline {
         always {
             script {
                 slackSend(
-                    channel: '#jenkins',
+                    channel: '#jenkins-test',
                     color: currentBuild.currentResult == 'SUCCESS' ? 'good' : 'danger',
-                    message: "${env.JOB_NAME} #${env.BUILD_NUMBER} : ${currentBuild.currentResult} — ${env.BUILD_URL}"
+                    message: "${env.JOB_NAME} #${env.BUILD_NUMBER} : ${currentBuild.currentResult} - ${env.BUILD_URL}"
                 )
             }
         }
