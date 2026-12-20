@@ -30,6 +30,9 @@ pipeline {
             script {
                 slackSend(
                     channel: '#jenkins-test',
+                    teamDomain: 'salah',
+                    tokenCredentialId: 'slack-bot-token',
+                    botUser: true,
                     color: currentBuild.currentResult == 'SUCCESS' ? 'good' : 'danger',
                     message: "${env.JOB_NAME} #${env.BUILD_NUMBER} : ${currentBuild.currentResult} - ${env.BUILD_URL}"
                 )
