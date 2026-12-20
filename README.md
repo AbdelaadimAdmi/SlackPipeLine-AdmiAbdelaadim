@@ -1,44 +1,55 @@
-# TP DevOps — Intégration Slack
+# SonarQube SAST Pipeline TP
 
-**Étudiant :** Admi Abdelaadim  
-**Branche :** `main`
+**Student:** Admi Abdelaadim  
+**Branch:** `SonarQubePipeLine-AdmiAbdelaadim`
 
-## Projet
+## Goal
 
-Application Java en ligne de commande qui salue un prénom. Le code sépare le formatage (`GreetingService`) du point d’entrée (`GreetingApp`) et les vérifications automatisées (`GreetingServiceTest`). Le projet n’a pas de dépendance externe.
+Compile a small Java project, run its checks, and scan its source with SonarQube static application security testing (SAST). The `VulnerablePatterns` class intentionally demonstrates SQL injection, unescaped HTML output, unsafe file paths, and a hard-coded password. These examples are for static analysis practice only; do not deploy or reuse them in a real application.
 
-## Prérequis et lancement local
+## Project contents
 
-JDK 17 ou supérieur, avec `java` et `javac` disponibles dans le PATH.
+- `src/main/java/app`: Java application and intentional security examples.
+- `src/test/java/app`: dependency-free checks.
+- `Jenkinsfile`: compile, run checks, and start a SonarScanner analysis.
+- `sonar-project.properties`: project key and Java source locations.
+- `compose.yaml`: SonarQube Community server with persistent Docker volumes.
+- `rapport.md`: short report and current verification status.
+
+## Run SonarQube locally with Docker
+
+Start Docker Desktop, then from this project folder run:
 
 ```powershell
-./scripts/build.ps1
+docker compose up -d sonarqube
+```
+
+Open `http://localhost:9000`. On first login, use the initial `admin` account and follow SonarQube’s prompt to change the password. Create a user token in **My Account → Security → Generate Tokens**. Store the token in Jenkins credentials; do not commit it or paste it into the repository.
+
+## Configure Jenkins once
+
+Install the **SonarQube Scanner** Jenkins plugin. In **Manage Jenkins → System → SonarQube servers**, add a server named `SonarQubeLocal` with URL `http://localhost:9000` and a Secret text credential containing the generated token. In **Manage Jenkins → Tools**, add a SonarQube Scanner installation named `SonarScanner` (automatic installation is fine).
+
+Create or update a Pipeline job using **Pipeline script from SCM**, Git URL `https://github.com/AbdelaadimAdmi/SlackPipeLine-AdmiAbdelaadim.git`, branch `*/SonarQubePipeLine-AdmiAbdelaadim`, and script path `Jenkinsfile`. Jenkins must run on the same computer as the Docker-published SonarQube port, or use a reachable SonarQube server URL instead of `localhost`.
+
+## Build locally
+
+With JDK 17 or later installed:
+
+```powershell
+New-Item -ItemType Directory -Force build/classes | Out-Null
+javac -encoding UTF-8 -d build/classes src/main/java/app/GreetingService.java src/main/java/app/GreetingApp.java src/main/java/app/VulnerablePatterns.java src/test/java/app/GreetingServiceTest.java
+java -cp build/classes app.GreetingServiceTest
 java -cp build/classes app.GreetingApp Admi
 ```
 
-Sous Linux/macOS : `sh scripts/build.sh`, puis `java -cp build/classes app.GreetingApp Admi`.
+## Pipeline evidence
 
-## Pipeline Jenkins
+After a successful Jenkins build, add real screenshots here and embed them below:
 
-Le `Jenkinsfile` compile toutes les sources, lance les vérifications, exécute une démonstration, puis publie le résultat dans Slack, même si une étape échoue. Pour la notification, installer le plugin Slack Notification et configurer dans Jenkins l’identifiant *Secret text* `slack-bot-tp` avec le jeton du bot; le bot doit pouvoir publier dans `#jenkins-test` du workspace `salah`.
+```markdown
+![Jenkins pipeline stages](docs/images/sonarqube-pipeline.png)
+![SonarQube project overview](docs/images/sonarqube-dashboard.png)
+```
 
-Configurer un job Pipeline depuis SCM sur la branche `main`, avec `Jenkinsfile` comme script. Ne pas placer le jeton Slack dans le dépôt.
-
-## Rapport et preuves
-
-Le [rapport](rapport.md) décrit la configuration et le résultat. Les images ci-dessous proviennent des captures déjà présentes dans le dépôt et illustrent le test de connexion et un build Jenkins/Slack antérieur. Elles ne documentent pas l’exécution de cette version restructurée; relancer Jenkins pour produire des captures correspondant au nouveau build.
-
-### Connexion Jenkins à Slack
-
-![Test de connexion Slack](docs/images/01-test-connexion.png)
-
-### Vue du pipeline Jenkins
-
-![Pipeline Jenkins, capture antérieure](docs/images/03-pipeline.png)
-
-### Notification Slack
-
-![Notification Slack, capture antérieure](docs/images/04-slack.png)
-
-[Log antérieur du build #3](docs/console-build-3.txt).
-
+The screenshots must come from this SonarQube pipeline run. No screenshot is claimed until those files have been captured.

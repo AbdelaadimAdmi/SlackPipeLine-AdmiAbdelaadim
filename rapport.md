@@ -1,37 +1,25 @@
-# Rapport — TP Intégration Slack
+# Report — SonarQube SAST Pipeline TP
 
-**Étudiant :** Admi Abdelaadim  
-**Dépôt :** `AbdelaadimAdmi/SlackPipeLine-AdmiAbdelaadim`  
-**Branche Jenkins :** `main`
+**Student:** Admi Abdelaadim  
+**Repository:** `AbdelaadimAdmi/SlackPipeLine-AdmiAbdelaadim`  
+**Requested branch:** `SonarQubePipeLine-AdmiAbdelaadim`
 
-## Objectif
+## Objective
 
-Mettre en place un pipeline Jenkins qui compile et vérifie une application Java, exécute une démonstration, puis envoie le résultat du build dans Slack.
+Use SonarQube Community running in Docker to scan Java source code for security issues from a Jenkins CI pipeline.
 
-## Application
+## Work prepared
 
-L’application Java est organisée dans le package `app`. `GreetingService` prépare le message, `GreetingApp` fournit le point d’entrée en ligne de commande et `GreetingServiceTest` vérifie le comportement attendu. Le projet n’utilise pas de dépendances externes.
+The project keeps its small Java greeting application and adds `VulnerablePatterns`, a deliberately unsafe training class illustrating SQL query concatenation, unescaped HTML, unchecked file paths, and a hard-coded password. The Jenkinsfile contains compilation, unit-check, and SonarQube analysis stages. `sonar-project.properties` defines the analysis key and source/test directories, and `compose.yaml` describes a SonarQube service with persistent data volumes.
 
-La compilation locale a précédemment réussi avec `scripts/build.ps1`; quatre vérifications avaient réussi et l’application affichait `Bonjour Jenkins !`. Ce résultat concerne la vérification locale rapportée précédemment.
+## Configuration
 
-## Configuration Jenkins et Slack
+SonarQube is started with `docker compose up -d sonarqube` and served on port 9000. Jenkins needs the SonarQube Scanner plugin, a server configuration named `SonarQubeLocal` pointing to the Docker service, a SonarQube token stored as a Jenkins Secret text credential, and a scanner tool named `SonarScanner`.
 
-Le job Jenkins `tp-slack` récupère son `Jenkinsfile` depuis le dépôt GitHub sur la branche `main`. La connexion Slack de Jenkins a été validée avec le bouton **Test Connection**. Le jeton du bot est stocké dans un identifiant de credential Jenkins `slack-bot-tp` et n’est pas inclus dans le dépôt.
+## Verification status
 
-Le bot a été invité dans le canal Slack. Un ancien réglage du pipeline pointait toutefois vers `#jenkins-test` et un domaine d’espace de travail obsolète, ce qui a provoqué `channel_not_found`.
+The Jenkinsfile and project configuration have been prepared. A SonarQube scan and pipeline screenshot have not yet been produced, so no analysis findings or successful CI result are claimed. The requested branch creation also needs to be retried: Git denied creation of the local branch reference with a permission error. After the Git lock/permission issue is cleared, create `SonarQubePipeLine-AdmiAbdelaadim`, commit and push these files, configure Jenkins as above, then run the job and capture its pipeline and SonarQube results in `docs/images/`.
 
-## Résultats des builds Jenkins
+## Security note
 
-Le premier lancement a échoué car le job cherchait une branche `master` inexistante. Le job a ensuite été configuré sur `main` et a chargé le Jenkinsfile depuis GitHub.
-
-Le build suivant a échoué à l’étape de compilation : Jenkins ne trouvait pas l’exécutable `powershell` (`CreateProcess error=2`). Les étapes de tests et de démonstration ont donc été ignorées. La notification Slack a également échoué avec `channel_not_found`.
-
-Pour corriger ces problèmes, le Jenkinsfile local a été modifié afin d’utiliser des étapes Windows `bat` pour compiler, tester et lancer la démonstration. Le canal Slack y a été remplacé par `#new-channel`, en laissant le domaine de l’espace de travail provenir de la configuration globale Jenkins.
-
-## État et suite
-
-Les corrections du Jenkinsfile et les changements du README sont présents dans le dossier de travail, mais leur commit et leur push n’ont pas abouti : Windows a refusé la création de `.git/index.lock`. Le dernier build observé a donc encore utilisé l’ancien Jenkinsfile. Il faut libérer le verrou Git, pousser les corrections sur `main`, relancer `tp-slack`, puis vérifier que compilation, tests, démonstration et notification Slack réussissent. Les captures du build final doivent être prises après cette relance.
-
-## Conclusion
-
-La connexion entre Jenkins et Slack a été établie, et le pipeline récupère le dépôt sur `main`. Le build complet avec le Jenkinsfile corrigé reste à confirmer après le commit, le push et une nouvelle exécution Jenkins.
+The intentionally vulnerable examples are included only to produce material for the SAST exercise. They must not be used with real credentials, real user input, or production services.

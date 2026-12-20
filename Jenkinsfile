@@ -3,18 +3,18 @@ pipeline {
     options { timestamps() }
 
     stages {
-        stage('Compilation') {
+        stage('Compile') {
             steps {
                 script {
                     if (isUnix()) {
                         sh 'mkdir -p build/classes && find src/main/java src/test/java -name "*.java" -print0 | xargs -0 javac -encoding UTF-8 -d build/classes'
                     } else {
-                        bat 'if not exist build\\classes mkdir build\\classes && javac -encoding UTF-8 -d build/classes src\\main\\java\\app\\GreetingService.java src\\main\\java\\app\\GreetingApp.java src\\test\\java\\app\\GreetingServiceTest.java'
+                        bat 'if not exist build\\classes mkdir build\\classes && javac -encoding UTF-8 -d build/classes src\\main\\java\\app\\GreetingService.java src\\main\\java\\app\\GreetingApp.java src\\main\\java\\app\\VulnerablePatterns.java src\\test\\java\\app\\GreetingServiceTest.java'
                     }
                 }
             }
         }
-        stage('Tests') {
+        stage('Unit checks') {
             steps {
                 script {
                     if (isUnix()) {
@@ -25,30 +25,31 @@ pipeline {
                 }
             }
         }
-        stage('Demo') {
+        stage('SonarQube SAST') {
             steps {
                 script {
-                    if (isUnix()) {
-                        sh 'java -cp build/classes app.GreetingApp Jenkins'
-                    } else {
-                        bat 'java -cp build/classes app.GreetingApp Jenkins'
+                    def scannerHome = tool 'SonarScanner'
+                    withSonarQubeEnv('SonarQubeLocal') {
+                        if (isUnix()) {
+                            sh "${scannerHome}/bin/sonar-scanner"
+                        } else {
+                            bat "\\"${scannerHome}\\bin\\sonar-scanner.bat\\""
+                        }
                     }
                 }
             }
         }
     }
+
     post {
         always {
-            script {
-                slackSend(
-                    channel: '#new-channel',
-                    tokenCredentialId: 'slack-bot-tp',
-                    botUser: true,
-                    color: currentBuild.currentResult == 'SUCCESS' ? 'good' : 'danger',
-                    message: "${env.JOB_NAME} #${env.BUILD_NUMBER} : ${currentBuild.currentResult} - ${env.BUILD_URL}"
-                )
-            }
+            archiveArtifacts artifacts: 'build/classes/**/*.class', allowEmptyArchive: true
+        }
+        success {
+            echo 'Compilation, checks, and SonarQube scan completed.'
+        }
+        failure {
+            echo 'Pipeline failed. Review the stage output and SonarQube configuration.'
         }
     }
 }
-
