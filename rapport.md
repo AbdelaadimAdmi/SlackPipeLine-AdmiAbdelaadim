@@ -1,33 +1,33 @@
-# Report — SonarQube SAST Pipeline TP
+# Rapport — TP Pipeline SAST avec SonarQube
 
-**Student:** Admi Abdelaadim  
-**Repository:** `AbdelaadimAdmi/SlackPipeLine-AdmiAbdelaadim`  
-**Requested branch:** `SonarQubePipeLine-AdmiAbdelaadim`
+**Étudiant :** Admi Abdelaadim  
+**Dépôt :** `AbdelaadimAdmi/SlackPipeLine-AdmiAbdelaadim`  
+**Branche :** `SonarQubePipeLine-AdmiAbdelaadim`
 
-## Objective
+## Objectif
 
-Use SonarQube Community running in Docker to scan Java source code for security issues from a Jenkins CI pipeline.
+Utiliser SonarQube Community exécuté dans Docker pour analyser le code Java et rechercher des problèmes de sécurité dans un pipeline CI Jenkins.
 
-## Work prepared
+## Travail réalisé
 
-The project keeps its small Java greeting application and adds `VulnerablePatterns`, a deliberately unsafe training class illustrating SQL query concatenation, unescaped HTML, unchecked file paths, and a hard-coded password. The Jenkinsfile contains compilation, unit-check, and SonarQube analysis stages. `sonar-project.properties` defines the analysis key and source/test directories, and `compose.yaml` describes a SonarQube service with persistent data volumes.
+Le projet conserve une petite application Java de salutation et ajoute `VulnerablePatterns`, une classe d’exemples volontairement vulnérables : concaténation de requêtes SQL, insertion de texte non échappé dans du HTML, chemins de fichiers non vérifiés et mot de passe écrit en dur. Le `Jenkinsfile` comporte des étapes de compilation, de vérification et d’analyse SonarQube. Le fichier `sonar-project.properties` définit la clé et les chemins du projet. Le fichier `compose.yaml` configure SonarQube avec des volumes Docker persistants.
 
 ## Configuration
 
-SonarQube is started with `docker compose up -d sonarqube` and served on port 9000. Jenkins needs the SonarQube Scanner plugin, a server configuration named `SonarQubeLocal` pointing to the Docker service, a SonarQube token stored as a Jenkins Secret text credential, and a scanner tool named `SonarScanner`.
+SonarQube est exécuté dans Docker et accessible sur le port 9000. Jenkins utilise le plugin SonarQube Scanner, un serveur nommé `SonarQubeLocal`, une installation de scanner nommée `SonarScanner` et un jeton SonarQube enregistré comme credential Jenkins de type *Secret text*. Le jeton n’est pas stocké dans le dépôt.
 
-## Verification results
+## Résultats de vérification
 
-All Java sources, including the intentional examples and existing checks, compiled successfully with `javac` into a fresh temporary output directory. Jenkins build #2 completed successfully; its SonarQube Quality Gate passed and server-side processing reported success. The SonarQube overview reports 47 lines of code, one open confirmed issue, and 0.0% duplication. The issue count is reported as displayed by SonarQube; this report does not assume every intentional example is detected by the configured rules.
+Toutes les sources Java, y compris les exemples vulnérables et les vérifications existantes, ont été compilées avec `javac` dans un nouveau dossier temporaire. Le build Jenkins nº 2 s’est terminé avec succès : le Quality Gate SonarQube est passé et le traitement côté serveur a réussi. Le tableau de bord SonarQube indique 47 lignes de code, un problème confirmé ouvert et 0,0 % de duplication. Le nombre de problèmes est rapporté tel qu’affiché par SonarQube ; cela ne signifie pas que chaque exemple vulnérable est détecté par les règles configurées.
 
-### Jenkins pipeline
+### Résultat du pipeline Jenkins
 
-![Successful Jenkins build and passed SonarQube Quality Gate](docs/images/pipelinesonarjenkins.png)
+![Build Jenkins réussi et Quality Gate SonarQube passé](docs/images/pipelinesonarjenkins.png)
 
-### SonarQube project overview
+### Tableau de bord SonarQube
 
-![SonarQube project overview with a passed Quality Gate](docs/images/dashboardsonar.png)
+![Vue du projet SonarQube avec un Quality Gate passé](docs/images/dashboardsonar.png)
 
-## Security note
+## Conclusion et remarque de sécurité
 
-The pipeline completed with a passed Quality Gate. The deliberately vulnerable examples are included only for the SAST exercise and must not be used with real credentials, real user input, or production services.
+Le pipeline a terminé avec un Quality Gate passé. Les exemples volontairement vulnérables servent uniquement à l’exercice SAST. Ils ne doivent pas être utilisés avec de vrais identifiants, des données réelles ou dans un service de production.
