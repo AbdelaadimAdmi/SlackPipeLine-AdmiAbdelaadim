@@ -28,6 +28,12 @@ Toutes les sources Java, y compris les exemples vulnérables, les blocs dupliqu�
 
 ![Vue du projet SonarQube avec un Quality Gate passé](docs/images/dashboardsonar.png)
 
+## Détection du code dupliqué
+
+Pour illustrer l’analyse de duplication, deux méthodes contenant le même bloc de calcul ont été ajoutées dans `DuplicatedCodeExamples.java`. Après une nouvelle analyse, SonarQube affiche **27,1 % de duplication**. La capture montre également un Quality Gate échoué avec deux conditions non respectées. Cette duplication est intentionnelle pour le TP ; dans un projet réel, il faudrait extraire le code commun dans une méthode partagée. Le résultat du Quality Gate est présenté tel qu’affiché par SonarQube.
+
+![Duplication de code détectée : 27,1 %](docs/images/duplicatedcodewithsonar.png)
+
 ## Conclusion et remarque de sécurité
 
-Le pipeline a terminé avec un Quality Gate passé. Les exemples volontairement vulnérables servent uniquement à l’exercice SAST. Ils ne doivent pas être utilisés avec de vrais identifiants, des données réelles ou dans un service de production.
+Le pipeline a permis d’observer une analyse réussie, puis de montrer l’effet du code dupliqué sur les métriques et le Quality Gate. Les exemples volontairement vulnérables et dupliqués servent uniquement à l’exercice SAST. Ils ne doivent pas être utilisés avec de vrais identifiants, des données réelles ou dans un service de production.
