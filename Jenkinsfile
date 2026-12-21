@@ -33,7 +33,9 @@ pipeline {
                         if (isUnix()) {
                             sh "${scannerHome}/bin/sonar-scanner"
                         } else {
-                            bat "\\"${scannerHome}\\bin\\sonar-scanner.bat\\""
+                            withEnv(["PATH+SONAR=${scannerHome}/bin"]) {
+                                bat 'sonar-scanner.bat'
+                            }
                         }
                     }
                 }
