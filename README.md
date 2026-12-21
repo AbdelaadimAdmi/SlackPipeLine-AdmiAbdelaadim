@@ -40,7 +40,7 @@ Create or update a Pipeline job using **Pipeline script from SCM**, Git URL `htt
 4. In Jenkins, add the SonarQube server and scanner configurations described above. Save the token as a Jenkins Secret text credential; do not put it in the Jenkinsfile.
 5. In the Jenkins job, select **Configure → Pipeline script from SCM** and set the branch to `*/SonarQubePipeLine-AdmiAbdelaadim`. Save, then click **Build Now**.
 6. Open the build’s **Console Output**. Confirm the **Compile**, **Unit checks**, and **SonarQube SAST** stages finish. Open `http://localhost:9000/projects` and select `sonarqube-pipeline-admiabdelaadim` to review findings.
-7. Capture the Jenkins build stages and SonarQube project overview, save them as `docs/images/sonarqube-pipeline.png` and `docs/images/sonarqube-dashboard.png`, then add and push the screenshots.
+7. Capture the Jenkins build stages and SonarQube project overview, save the screenshots under `docs/images/`, then add and push them.
 
 If `docker compose up` reports that it cannot connect to the Docker API, Docker Desktop’s engine is not ready. Start Docker Desktop and retry the command.
 
@@ -57,11 +57,10 @@ java -cp build/classes app.GreetingApp Admi
 
 ## Pipeline evidence
 
-After a successful Jenkins build, add real screenshots here and embed them below:
+### Jenkins pipeline result
 
-```markdown
-![Jenkins pipeline stages](docs/images/sonarqube-pipeline.png)
-![SonarQube project overview](docs/images/sonarqube-dashboard.png)
-```
+![Successful Jenkins build and passed SonarQube Quality Gate](docs/images/pipelinesonarjenkins.png)
 
-The screenshots must come from this SonarQube pipeline run. No screenshot is claimed until those files have been captured.
+### SonarQube project overview
+
+![SonarQube project overview with a passed Quality Gate](docs/images/dashboardsonar.png)

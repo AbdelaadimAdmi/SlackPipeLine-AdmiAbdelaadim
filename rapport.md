@@ -16,10 +16,18 @@ The project keeps its small Java greeting application and adds `VulnerablePatter
 
 SonarQube is started with `docker compose up -d sonarqube` and served on port 9000. Jenkins needs the SonarQube Scanner plugin, a server configuration named `SonarQubeLocal` pointing to the Docker service, a SonarQube token stored as a Jenkins Secret text credential, and a scanner tool named `SonarScanner`.
 
-## Verification status
+## Verification results
 
-All Java sources, including the intentional examples and existing checks, compiled successfully with `javac` into a fresh temporary output directory. The requested branch `SonarQubePipeLine-AdmiAbdelaadim` was created, committed, and pushed to GitHub. A SonarQube scan and pipeline screenshots have not yet been produced. Docker CLI and Compose are installed, but the Docker Engine named pipe was unavailable, so the SonarQube container could not start. After starting Docker Desktop, configure the Jenkins SonarQube server and scanner as described in the README, run the job, then capture its pipeline and SonarQube results in `docs/images/`.
+All Java sources, including the intentional examples and existing checks, compiled successfully with `javac` into a fresh temporary output directory. Jenkins build #2 completed successfully; its SonarQube Quality Gate passed and server-side processing reported success. The SonarQube overview reports 47 lines of code, one open confirmed issue, and 0.0% duplication. The issue count is reported as displayed by SonarQube; this report does not assume every intentional example is detected by the configured rules.
+
+### Jenkins pipeline
+
+![Successful Jenkins build and passed SonarQube Quality Gate](docs/images/pipelinesonarjenkins.png)
+
+### SonarQube project overview
+
+![SonarQube project overview with a passed Quality Gate](docs/images/dashboardsonar.png)
 
 ## Security note
 
-The intentionally vulnerable examples are included only to produce material for the SAST exercise. They must not be used with real credentials, real user input, or production services.
+The pipeline completed with a passed Quality Gate. The deliberately vulnerable examples are included only for the SAST exercise and must not be used with real credentials, real user input, or production services.
