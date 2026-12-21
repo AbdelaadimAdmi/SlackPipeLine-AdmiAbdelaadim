@@ -10,7 +10,7 @@ Utiliser SonarQube Community exécuté dans Docker pour analyser le code Java et
 
 ## Travail réalisé
 
-Le projet conserve une petite application Java de salutation et ajoute `VulnerablePatterns`, une classe d’exemples volontairement vulnérables : concaténation de requêtes SQL, insertion de texte non échappé dans du HTML, chemins de fichiers non vérifiés et mot de passe écrit en dur. Le `Jenkinsfile` comporte des étapes de compilation, de vérification et d’analyse SonarQube. Le fichier `sonar-project.properties` définit la clé et les chemins du projet. Le fichier `compose.yaml` configure SonarQube avec des volumes Docker persistants.
+Le projet conserve une petite application Java de salutation et ajoute `VulnerablePatterns`, une classe d’exemples volontairement vulnérables : concaténation de requêtes SQL, insertion de texte non échappé dans du HTML, chemins de fichiers non vérifiés et mot de passe écrit en dur. `DuplicatedCodeExamples` contient deux méthodes avec un bloc de calcul identique pour montrer la détection du code dupliqué. Le `Jenkinsfile` comporte des étapes de compilation, de vérification et d’analyse SonarQube. Le fichier `sonar-project.properties` définit la clé et les chemins du projet. Le fichier `compose.yaml` configure SonarQube avec des volumes Docker persistants.
 
 ## Configuration
 
@@ -18,7 +18,7 @@ SonarQube est exécuté dans Docker et accessible sur le port 9000. Jenkins util
 
 ## Résultats de vérification
 
-Toutes les sources Java, y compris les exemples vulnérables et les vérifications existantes, ont été compilées avec `javac` dans un nouveau dossier temporaire. Le build Jenkins nº 2 s’est terminé avec succès : le Quality Gate SonarQube est passé et le traitement côté serveur a réussi. Le tableau de bord SonarQube indique 47 lignes de code, un problème confirmé ouvert et 0,0 % de duplication. Le nombre de problèmes est rapporté tel qu’affiché par SonarQube ; cela ne signifie pas que chaque exemple vulnérable est détecté par les règles configurées.
+Toutes les sources Java, y compris les exemples vulnérables, les blocs dupliqués et les vérifications existantes, ont été compilées avec `javac` dans un nouveau dossier temporaire. Le build Jenkins nº 2 s’est terminé avec succès : le Quality Gate SonarQube est passé et le traitement côté serveur a réussi. Le tableau de bord de cette première analyse indiquait 47 lignes de code, un problème confirmé ouvert et 0,0 % de duplication. Depuis, deux blocs de calcul identiques ont été ajoutés à `DuplicatedCodeExamples` pour provoquer une détection de duplication à la prochaine analyse. Les nouvelles métriques seront disponibles après relance du pipeline. Le nombre de problèmes de la première analyse est rapporté tel qu’affiché par SonarQube ; cela ne signifie pas que chaque exemple vulnérable est détecté par les règles configurées.
 
 ### Résultat du pipeline Jenkins
 

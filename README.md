@@ -5,11 +5,12 @@
 
 ## Goal
 
-Compile a small Java project, run its checks, and scan its source with SonarQube static application security testing (SAST). The `VulnerablePatterns` class intentionally demonstrates SQL injection, unescaped HTML output, unsafe file paths, and a hard-coded password. These examples are for static analysis practice only; do not deploy or reuse them in a real application.
+Compile a small Java project, run its checks, and scan its source with SonarQube static application security testing (SAST). The `VulnerablePatterns` class intentionally demonstrates SQL injection, unescaped HTML output, unsafe file paths, and a hard-coded password. `DuplicatedCodeExamples` contains two identical calculation blocks to demonstrate copy-paste detection. These examples are for static analysis practice only; do not deploy or reuse them in a real application.
 
 ## Project contents
 
 - `src/main/java/app`: Java application and intentional security examples.
+- `src/main/java/app/DuplicatedCodeExamples.java`: repeated blocks for the duplication metric.
 - `src/test/java/app`: dependency-free checks.
 - `Jenkinsfile`: compile, run checks, and start a SonarScanner analysis.
 - `sonar-project.properties`: project key and Java source locations.
@@ -54,6 +55,8 @@ javac -encoding UTF-8 -d build/classes src/main/java/app/GreetingService.java sr
 java -cp build/classes app.GreetingServiceTest
 java -cp build/classes app.GreetingApp Admi
 ```
+
+The duplicate calculation methods are intentionally included to create a SonarQube duplication finding; rerun the Jenkins pipeline to update the dashboard metrics after they are analyzed.
 
 ## Pipeline evidence
 

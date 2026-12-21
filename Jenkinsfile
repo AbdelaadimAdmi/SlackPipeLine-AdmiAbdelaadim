@@ -9,7 +9,7 @@ pipeline {
                     if (isUnix()) {
                         sh 'mkdir -p build/classes && find src/main/java src/test/java -name "*.java" -print0 | xargs -0 javac -encoding UTF-8 -d build/classes'
                     } else {
-                        bat 'if not exist build\\classes mkdir build\\classes && javac -encoding UTF-8 -d build/classes src\\main\\java\\app\\GreetingService.java src\\main\\java\\app\\GreetingApp.java src\\main\\java\\app\\VulnerablePatterns.java src\\test\\java\\app\\GreetingServiceTest.java'
+                        bat 'if not exist build\\classes mkdir build\\classes && javac -encoding UTF-8 -d build/classes src\\main\\java\\app\\GreetingService.java src\\main\\java\\app\\GreetingApp.java src\\main\\java\\app\\VulnerablePatterns.java src\\main\\java\\app\\DuplicatedCodeExamples.java src\\test\\java\\app\\GreetingServiceTest.java'
                     }
                 }
             }
